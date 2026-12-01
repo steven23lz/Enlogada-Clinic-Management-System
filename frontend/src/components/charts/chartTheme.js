@@ -33,16 +33,32 @@
  * problem. It is drawn in recessive slate, dashed, and named in the legend.
  */
 
+/**
+ * [round 2, C3] The colours come from the palette's tokens (--color-chart-1, --color-chart-2,
+ * --color-chart-soft in index.css), so a colour direction changes the charts with everything else and no
+ * chart names a colour. Each palette's pair is revalidated by scripts/checkChartPair.js, which prints the
+ * figures quoted above for the sage palette (the default, the same green/azure pair) and for the other two:
+ *   sage   #53843b / #0a71a9   ΔE 46.7 normal · 44.6 protan · 44.5 deutan (CIEDE2000, Machado 2009)
+ *   teal   #138577 / #0a71a9   ΔE 26.2 normal · 24.1 protan · 18.8 deutan
+ *   azure  #0a71a9 / #53843b   ΔE 46.7 normal · 44.6 protan · 44.5 deutan
+ * Read at render (a getter), after the stylesheet has applied; the fallback is the sage value.
+ */
+const token = (name, fallback) => {
+  if (typeof document === 'undefined') return fallback;
+  const v = getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim();
+  return v || fallback;
+};
+
 /** The two-hue categorical pair. Fixed order — never cycled, never reassigned by rank. */
 export const SERIES = {
-  primary: '#53843b',   // brand-500, the logo's green
-  secondary: '#0a71a9', // azure-500, the logo's azure
+  get primary() { return token('chart-1', '#53843b'); },   // the palette's lead colour
+  get secondary() { return token('chart-2', '#0a71a9'); }, // its second
 };
 
 /** One hue, light to dark, for two points on the same distribution. */
 export const SEQUENTIAL = {
-  strong: '#53843b',  // brand-500 — the median, the headline figure
-  soft: '#acc4a1',    // brand-300 — the 90th percentile, the tail behind it
+  get strong() { return token('chart-1', '#53843b'); }, // the median, the headline figure
+  get soft() { return token('chart-soft', '#acc4a1'); }, // the 90th percentile, the tail behind it
 };
 
 /** Recessive furniture. Grid and axes must never compete with the data. */

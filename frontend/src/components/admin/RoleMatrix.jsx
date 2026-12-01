@@ -189,7 +189,7 @@ function PersonAccess({ access }) {
                     >
                       <input
                         type="checkbox"
-                        className="h-4 w-4 rounded accent-[#53843b]"
+                        className="h-4 w-4 rounded accent-brand-500"
                         checked={checked}
                         disabled={fromRole}
                         onChange={() => access.toggleDepartment(category.id)}
@@ -223,7 +223,7 @@ function PersonAccess({ access }) {
                         >
                           <input
                             type="checkbox"
-                            className="h-4 w-4 rounded accent-[#53843b]"
+                            className="h-4 w-4 rounded accent-brand-500"
                             checked={access.personHas(permission)}
                             onChange={() => access.togglePerson(permission)}
                           />

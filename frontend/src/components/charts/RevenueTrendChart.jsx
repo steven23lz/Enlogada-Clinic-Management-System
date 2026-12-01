@@ -1,7 +1,7 @@
 import React from 'react';
 import { ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { formatCurrency } from '../../lib/currency';
-import { AXIS } from './chartTheme';
+import { AXIS, SERIES } from './chartTheme';
 
 // paid_at::date comes back from pg as a native Date; over JSON that serializes to a full ISO
 // datetime string. `new Date(day)` alone parses either that or a bare YYYY-MM-DD.
@@ -87,8 +87,8 @@ const RevenueTrendChart = ({ data, previous = null }) => {
       <ComposedChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
         <defs>
           <linearGradient id="revenueTrendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#53843b" stopOpacity={0.25} />
-            <stop offset="100%" stopColor="#53843b" stopOpacity={0} />
+            <stop offset="0%" stopColor={SERIES.primary} stopOpacity={0.25} />
+            <stop offset="100%" stopColor={SERIES.primary} stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -110,7 +110,7 @@ const RevenueTrendChart = ({ data, previous = null }) => {
         />
         <Tooltip
           content={<ChartTooltip hasComparison={hasComparison} />}
-          cursor={{ stroke: '#53843b', strokeWidth: 1, strokeDasharray: '3 3' }}
+          cursor={{ stroke: SERIES.primary, strokeWidth: 1, strokeDasharray: '3 3' }}
         />
         {hasComparison && (
           <Legend verticalAlign="top" height={26} iconType="plainline" wrapperStyle={{ fontSize: 11, fontWeight: 600 }} />
@@ -133,10 +133,10 @@ const RevenueTrendChart = ({ data, previous = null }) => {
           type="monotone"
           dataKey="total"
           name="This period"
-          stroke="#53843b"
+          stroke={SERIES.primary}
           strokeWidth={2}
           fill="url(#revenueTrendFill)"
-          dot={{ r: 3, fill: '#53843b', strokeWidth: 0 }}
+          dot={{ r: 3, fill: SERIES.primary, strokeWidth: 0 }}
           activeDot={{ r: 5 }}
         />
       </ComposedChart>

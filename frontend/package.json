@@ -9,7 +9,7 @@
     "dev:tunnel": "vite --mode tunnel",
     "check:widths": "node scripts/checkWidths.mjs",
     "build": "vite build",
-    "lint": "oxlint && node scripts/checkFillRoles.js && node scripts/checkContrast.js",
+    "lint": "oxlint && node scripts/checkFillRoles.js && node scripts/checkContrast.js && node scripts/checkChartPair.js",
     "preview": "vite preview",
     "test": "playwright test",
     "test:unit": "vitest run tests/unit",

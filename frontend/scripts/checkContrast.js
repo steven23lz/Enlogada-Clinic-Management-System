@@ -326,15 +326,29 @@ function checkMeshes(css, themeName, tokens) {
 function main() {
   const css = fs.readFileSync(CSS, 'utf8');
   const themes = buildThemes(css);
+  const runs = [['', themes]];
+  // [round 2, C3] Each colour direction, in both themes: its light block over @theme, and in dark mode the
+  // dark block over that, then its own dark block (the order the cascade applies them in).
+  const plain = stripComments(css);
+  const palettes = [...new Set([...plain.matchAll(/html\[data-palette="([a-z-]+)"\] \{/g)].map((m) => m[1]))];
+  const darkOnly = Object.assign({}, ...bodiesOf(plain, 'html[data-theme="dark"]').map(readTokens));
+  for (const name of palettes) {
+    const own = Object.assign({}, ...bodiesOf(plain, `html[data-palette="${name}"]`).map(readTokens));
+    const ownDark = Object.assign({}, ...bodiesOf(plain, `html[data-palette="${name}"][data-theme="dark"]`).map(readTokens));
+    runs.push([`${name} `, { light: { ...themes.light, ...own }, dark: { ...themes.light, ...own, ...darkOnly, ...ownDark } }]);
+  }
 
-  for (const [themeName, tokens] of Object.entries(themes)) {
-    for (const { ink, surfaces, min, decorative } of INK_ON_SURFACES) {
-      for (const surface of surfaces) assertContrast(themeName, tokens, ink, surface, min, decorative);
+  for (const [prefix, set] of runs) {
+    for (const [themeName, tokens] of Object.entries(set)) {
+      const label = `${prefix}${themeName}`;
+      for (const { ink, surfaces, min, decorative } of INK_ON_SURFACES) {
+        for (const surface of surfaces) assertContrast(label, tokens, ink, surface, min, decorative);
+      }
+      for (const { fg, bg, min, decorative } of PAIRS) {
+        assertContrast(label, tokens, fg, bg, min, decorative);
+      }
+      checkMeshes(css, themeName, tokens);
     }
-    for (const { fg, bg, min, decorative } of PAIRS) {
-      assertContrast(themeName, tokens, fg, bg, min, decorative);
-    }
-    checkMeshes(css, themeName, tokens);
   }
 
   if (skipped.length) {
@@ -359,7 +373,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`contrast check: ${checked} token pairs, both themes, 0 violations`);
+  console.log(`contrast check: ${checked} token pairs, both themes, every colour direction, 0 violations`);
 }
 
 main();

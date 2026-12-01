@@ -53,6 +53,10 @@
   --color-primary-hover: #3a5c29;
   --color-primary-active: #2b451f;
   --color-primary-foreground: #ffffff;
+  /* [round 2, C3] The charts' colours, as tokens; each palette sets its own (chartTheme.js reads them). */
+  --color-chart-1: #53843b;
+  --color-chart-2: #0a71a9;
+  --color-chart-soft: #acc4a1;
   /* One dark, not two.
    *
    * These were #34466b — a blue navy — while the app chrome is the slate rail below. The two
@@ -1435,6 +1439,87 @@ body.printing-report {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * COLOUR DIRECTIONS [round 2, C3]
+ *
+ * Three token sets for the clinic's colours, each a palette of the same tokens and nothing else: no
+ * component names a colour. ONE LINE picks the direction: `data-palette` on <html> in index.html.
+ *   sage   today's green, refined: the logo's green leads, the canvas takes a green-grey, charts keep the
+ *          validated green/azure pair. The default.
+ *   teal   a clinical teal leads, the logo's azure beside it; calm, and further from "go/success" green.
+ *   azure  the logo's azure leads and its green becomes the second colour: the brand ramps swap.
+ * Every set is measured: checkContrast.js checks every ink on every surface for each palette in both
+ * themes, and checkChartPair.js revalidates each palette's chart pair (both in `npm run lint`).
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+
+html[data-palette="sage"] {
+  --color-canvas: #edf1ee;
+  --color-background: #edf1ee;
+  --color-line: #d8e2dc;
+  --color-line-soft: #e6ece8;
+  --color-line-strong: #c4d2ca;
+  --color-chart-1: #53843b;
+  --color-chart-2: #0a71a9;
+  --color-chart-soft: #acc4a1;
+}
+
+html[data-palette="teal"] {
+  --color-brand-50: #effaf8;
+  --color-brand-100: #d6f0eb;
+  --color-brand-200: #ade0d7;
+  --color-brand-300: #78c6b9;
+  --color-brand-400: #3aa596;
+  --color-brand-500: #138577;
+  --color-brand-600: #0f7066;
+  --color-brand-700: #0c5a53;
+  --color-brand-800: #0a4741;
+  --color-brand-900: #06322e;
+  --color-primary: #0f7066;
+  --color-primary-hover: #0c5a53;
+  --color-primary-active: #0a4741;
+  --color-primary-sage: #138577;
+  --color-rail-accent: #ade0d7;
+  --color-canvas: #ebf1f2;
+  --color-background: #ebf1f2;
+  --color-line: #d6e1e3;
+  --color-line-soft: #e5ecee;
+  --color-line-strong: #c3d1d4;
+  --color-chart-1: #138577;
+  --color-chart-2: #0a71a9;
+  --color-chart-soft: #78c6b9;
+}
+
+html[data-palette="azure"] {
+  --color-brand-50: #f3f8fb;
+  --color-brand-100: #e2eef5;
+  --color-brand-200: #bfdae9;
+  --color-brand-300: #91bfd8;
+  --color-brand-400: #549cc3;
+  --color-brand-500: #0a71a9;
+  --color-brand-600: #096293;
+  --color-brand-700: #07517a;
+  --color-brand-800: #063e5d;
+  --color-brand-900: #042b40;
+  --color-azure-50: #f5f8f3;
+  --color-azure-100: #e7eee4;
+  --color-azure-200: #cfddc8;
+  --color-azure-300: #acc4a1;
+  --color-azure-400: #81a570;
+  --color-azure-500: #477233;
+  --color-azure-600: #3a5c29;
+  --color-azure-700: #2b451f;
+  --color-azure-800: #1d2e15;
+  --color-azure-900: #14200e;
+  --color-primary: #096293;
+  --color-primary-hover: #07517a;
+  --color-primary-active: #063e5d;
+  --color-primary-sage: #0a71a9;
+  --color-rail-accent: #bfdae9;
+  --color-chart-1: #0a71a9;
+  --color-chart-2: #53843b;
+  --color-chart-soft: #91bfd8;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
  * DARK MODE [1.39.0]
  *
  * Everything below is wrapped in `@media screen`, and that wrapper is the print guarantee.
@@ -1748,6 +1833,45 @@ body.printing-report {
   /* The app's only focus indicator, a literal azure-500 at ~1.9:1 on the dark canvas. This is the
      affordance a keyboard user navigates by; it is the last thing that should thin out. */
   html[data-theme="dark"] :focus-visible { outline-color: #549cc3; }
+}
+
+/* The colour directions in dark mode [round 2, C3]: after the dark block, so each palette's tints and inks
+   are its own there too. */
+@media screen {
+  html[data-palette="sage"][data-theme="dark"] {
+    --color-canvas: #0b1311;      --color-background: #0b1311;
+    --color-surface: #131d1a;     --color-card: #131d1a;      --color-popover: #16211d;
+    --color-sunken: #0f1815;      --color-muted: #19241f;     --color-accent: #19241f;
+    --color-line: #26332d;        --color-border: #26332d;    --color-input: #2f3d36;
+    --color-line-soft: #1d2924;
+    --color-line-strong: #34433b;
+  }
+  html[data-palette="teal"][data-theme="dark"] {
+    --color-brand-50:  #0a1e1b;
+    --color-brand-100: #0d2a26;
+    --color-brand-200: #123d37;
+    --color-brand-600: #57b8aa;
+    --color-brand-700: #97d3c9;
+    --color-canvas: #0a1315;      --color-background: #0a1315;
+    --color-surface: #121c1f;     --color-card: #121c1f;      --color-popover: #152024;
+    --color-sunken: #0e171a;      --color-muted: #182427;     --color-accent: #182427;
+    --color-line: #25333a;        --color-border: #25333a;    --color-input: #2e3c43;
+    --color-line-soft: #1c292e;
+    --color-line-strong: #33434a;
+  }
+  html[data-palette="azure"][data-theme="dark"] {
+    --color-brand-50:  #071a26;
+    --color-brand-100: #0b2536;
+    --color-brand-200: #10364d;
+    --color-brand-600: #549cc3;
+    --color-brand-700: #91bfd8;
+    --color-azure-50:  #16210f;
+    --color-azure-100: #1d2c15;
+    --color-azure-200: #2b451f;
+    --color-azure-600: #81a570;
+    --color-azure-700: #acc4a1;
+    --color-azure-800: #cfddc8;
+  }
 }
 
 /* The second layer of the print guarantee. The @media screen wrapper above already makes dark
