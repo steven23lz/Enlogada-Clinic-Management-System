@@ -1427,6 +1427,16 @@ search hint cut at 360 px (two hints other specs find their field by are exempt)
 - An icon-only button is at least 24 px on a phone (WCAG 2.2 target size) and `flex-shrink-0`, or a row
   squeezes it (the Desk's HMO shield was 14 px wide).
 
+**Three colour directions, one line to switch.** `[round 2, C3]` `index.css` holds three token sets,
+`html[data-palette="sage|teal|azure"]` (light) and `html[data-palette=…][data-theme="dark"]` (inside `@media
+screen`, after the dark block); `frontend/index.html`'s `<html data-palette="sage">` picks one. Each palette sets
+only tokens (brand ramp, primary, canvas and lines, the chart tokens `--color-chart-1/-2/-soft`); no component
+names a colour, and charts read the chart tokens at render (`chartTheme.js` getters). `checkContrast.js` checks
+every palette in both themes, and `checkChartPair.js` (in `npm run lint`) revalidates each palette's chart pair
+(CIEDE2000 ≥ 15 normal, protan and deutan; ≥ 3:1 on both surfaces). A new palette is a new block, checked by both.
+The UI skill is `.claude/skills/enlogada-ui/SKILL.md`; `frontend/scripts/screenshotScreens.mjs` photographs every
+screen (ONLY, WIDTHS, SCHEMES, PALETTE narrow it).
+
 **Everything visual is decided once, in `frontend/src/index.css`.** The brand is unchanged —
 `#769046` green, dark slate chrome, 'Outfit' — but it is now reached through tokens rather than
 arbitrary values. Four rules make the difference, and breaking any of them is what the consoles

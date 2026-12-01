@@ -175,7 +175,8 @@ const TODAY_FAILURES = [
   },
   {
     who: 'The clinic', email: 'admin@enlogada.com',
-    mustSay: [/revenue today\s+—/i, /couldn.t load the departments/i],
+    // [round 2, C4] "Collected today": one name for the day's money, as the till and the reports say it.
+    mustSay: [/collected today\s+—/i, /couldn.t load the departments/i],
     mustNotSay: [/nothing needs you/i, /₱0\.00/],
   },
 ];
