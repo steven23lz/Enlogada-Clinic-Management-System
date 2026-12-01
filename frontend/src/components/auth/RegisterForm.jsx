@@ -243,7 +243,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
         {errorAlert}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3">
-          <AuthField id="registerform-first-name" label="First Name" icon={User} index={2}>
+          <AuthField id="registerform-first-name" label="First name" icon={User} index={2}>
             <Input
               id="registerform-first-name"
               type="text"
@@ -255,7 +255,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
               disabled={submitting}
             />
           </AuthField>
-          <AuthField id="registerform-last-name" label="Last Name" icon={User} index={2}>
+          <AuthField id="registerform-last-name" label="Last name" icon={User} index={2}>
             <Input
               id="registerform-last-name"
               type="text"
@@ -269,7 +269,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
           </AuthField>
         </div>
 
-        <AuthField id="registerform-email-address" label="Email Address" icon={Mail} index={3}>
+        <AuthField id="registerform-email-address" label="Email address" icon={Mail} index={3}>
           <Input
             id="registerform-email-address"
             type="email"
@@ -282,7 +282,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
           />
         </AuthField>
 
-        <AuthField id="registerform-contact-number" label="Contact Number" icon={Phone} index={4}>
+        <AuthField id="registerform-contact-number" label="Contact number" icon={Phone} index={4}>
           <Input
             id="registerform-contact-number"
             type="tel"
@@ -324,7 +324,7 @@ const RegisterForm = ({ onSwitchToLogin }) => {
           </AuthField>
           <AuthField
             id="registerform-confirm-password"
-            label="Confirm Password"
+            label="Confirm password"
             icon={Lock}
             index={5}
             after={

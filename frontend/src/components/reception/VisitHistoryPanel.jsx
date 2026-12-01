@@ -88,9 +88,9 @@ export default function VisitHistoryPanel({ history, operations, canRecordFeedba
               <Table stack>
                 <TableHeader sticky>
                   <TableRow>
-                    <TableHead>Queue Ticket</TableHead>
+                    <TableHead>Queue ticket</TableHead>
                     <TableHead>Patient</TableHead>
-                    <TableHead>Visit Type</TableHead>
+                    <TableHead>Visit type</TableHead>
                     <TableHead>Tests</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead className="text-right">Date</TableHead>
@@ -118,7 +118,7 @@ export default function VisitHistoryPanel({ history, operations, canRecordFeedba
                   ) : history.visits.length > 0 ? (
                     history.visits.map(v => (
                       <TableRow key={v.id}>
-                        <TableCell label="Queue Ticket">
+                        <TableCell label="Queue ticket">
                           {/* The shared ticket badge, drawn as the Desk and the worklists draw it. [1.79.0] */}
                           {/* A booking has no ticket until it is checked in [1.92.0]; an internal id in its place read as test data. [1.125.0] */}
                           {v.queue_number
@@ -129,7 +129,7 @@ export default function VisitHistoryPanel({ history, operations, canRecordFeedba
                           {v.first_name} {v.last_name}
                           <span className="block text-micro font-normal text-slate-400">{v.patient_type_name}</span>
                         </TableCell>
-                        <TableCell label="Visit Type">
+                        <TableCell label="Visit type">
                           <Badge variant="outline" className="text-slate-600">
                             {v.visit_type}
                           </Badge>

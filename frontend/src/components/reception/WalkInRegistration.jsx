@@ -357,7 +357,7 @@ const WalkInRegistration = ({ patientTypes, testCatalog, packages = [], onRegist
                   <div className="space-y-4">
                   <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="field-label" htmlFor="wi-first">First Name <span className="text-rose-600">*</span></label>
+                      <label className="field-label" htmlFor="wi-first">First name <span className="text-rose-600">*</span></label>
                       <Input
                         id="wi-first"
                         placeholder="Juan"
@@ -368,7 +368,7 @@ const WalkInRegistration = ({ patientTypes, testCatalog, packages = [], onRegist
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="field-label" htmlFor="wi-last">Last Name <span className="text-rose-600">*</span></label>
+                      <label className="field-label" htmlFor="wi-last">Last name <span className="text-rose-600">*</span></label>
                       <Input
                         id="wi-last"
                         placeholder="Dela Cruz"
@@ -413,7 +413,7 @@ const WalkInRegistration = ({ patientTypes, testCatalog, packages = [], onRegist
 
                   <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="field-label" htmlFor="wi-contact">Contact Number</label>
+                      <label className="field-label" htmlFor="wi-contact">Contact number</label>
                       <Input
                         id="wi-contact"
                         type="tel"

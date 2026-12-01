@@ -50,11 +50,11 @@ export default function ElevatedAccountsPanel({ elevated }) {
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label htmlFor="superadminmanagement-first-name" className="field-label">First Name</label>
+                <label htmlFor="superadminmanagement-first-name" className="field-label">First name</label>
                 <Input id="superadminmanagement-first-name" value={elevated.form.firstName} onChange={e => elevated.setForm({ ...elevated.form, firstName: e.target.value })} disabled={elevated.submitting} required />
               </div>
               <div className="space-y-1">
-                <label htmlFor="superadminmanagement-last-name" className="field-label">Last Name</label>
+                <label htmlFor="superadminmanagement-last-name" className="field-label">Last name</label>
                 <Input id="superadminmanagement-last-name" value={elevated.form.lastName} onChange={e => elevated.setForm({ ...elevated.form, lastName: e.target.value })} disabled={elevated.submitting} required />
               </div>
             </div>
@@ -63,7 +63,7 @@ export default function ElevatedAccountsPanel({ elevated }) {
               <Input id="superadminmanagement-email" type="email" value={elevated.form.email} onChange={e => elevated.setForm({ ...elevated.form, email: e.target.value })} disabled={elevated.submitting} required />
             </div>
             <div className="space-y-1">
-              <label htmlFor="superadminmanagement-contact-number" className="field-label">Contact Number</label>
+              <label htmlFor="superadminmanagement-contact-number" className="field-label">Contact number</label>
               <Input id="superadminmanagement-contact-number" value={elevated.form.contactNumber} onChange={e => elevated.setForm({ ...elevated.form, contactNumber: e.target.value })} disabled={elevated.submitting} />
             </div>
             <div className="space-y-1">

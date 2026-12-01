@@ -9,13 +9,15 @@ import { fileURLToPath } from 'node:url';
 // Rename one of these only if the paper changes with it.
 const PAPER_LABELS = [
   // E.3 Getting started, the portal and the staff screen
-  'Create Account', 'Sign In', 'Forgot password?', 'Send code', 'Today', 'Log out', 'My Account', 'Sign out',
+  // [round 2, C4] 'Log out' became 'Sign out' (one name for one action; the paper's E.3 changes with it).
+  'Create Account', 'Sign In', 'Forgot password?', 'Send code', 'Today', 'My Account', 'Sign out',
   'Home', 'Visits', 'Results', 'Payments', 'Profile', 'Viewing',
   // E.4 Patients
   'Add a profile', 'Save profile', 'Book a visit', "Next: HMO & Doctor's Notes", 'Submit Schedule Request',
   // The guide writes "Reference Number"; the field label is "Reference number", shown in capitals.
   'These are the tests I want', 'Reference number', 'Send for verification', 'Reschedule', 'Confirm new time',
-  'Release booking', 'View report', 'View Report', 'How was your visit?', 'A record is waiting',
+  // [round 2, C4] 'View Report' (History) became 'View report', as the portal writes it.
+  'Release booking', 'View report', 'How was your visit?', 'A record is waiting',
   // E.5 Receptionist
   'Desk', 'Still to arrive today', 'Check in', "Who's here?", 'Scan pass', 'Confirm Check-In Patient', 'Start visit',
   'Register Walk-In', 'Register Walk-In & Issue Queue Ticket', 'Walk-In Registration', 'Edit Tests', 'Log HMO Request',

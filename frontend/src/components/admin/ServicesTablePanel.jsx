@@ -120,7 +120,7 @@ export default function ServicesTablePanel({ catalogue, packages = [] }) {
               <TableHeader className="bg-slate-50/70">
                 <TableRow>
                   <TableHead className="text-xs font-bold uppercase">ID</TableHead>
-                  <TableHead className="text-xs font-bold uppercase">Service Name</TableHead>
+                  <TableHead className="text-xs font-bold uppercase">Service name</TableHead>
                   <TableHead className="text-xs font-bold uppercase">Category</TableHead>
                   <TableHead className="text-xs font-bold uppercase">Price (PHP)</TableHead>
                   <TableHead className="text-xs font-bold uppercase">Status</TableHead>

@@ -38,7 +38,7 @@ export default function CollectionsStrip({ queue }) {
       aria-label="Today's collections"
       className="flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-xl border border-line bg-surface px-4 py-2.5 text-note text-slate-500"
     >
-      <Figure label="Collected Today" value={money(s?.collected)} lead />
+      <Figure label="Collected today" value={money(s?.collected)} lead />
       <Figure label="Receipts" value={missing ? '—' : Number(s.receipts || 0)} />
       <Figure label="Cash" value={money(s?.cash)} />
       <Figure label="GCash" value={money(s?.ewallet)} />

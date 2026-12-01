@@ -522,7 +522,7 @@ const ServiceRequests = ({ intent = null }) => {
               )}
 
               <div className="space-y-1.5">
-                <span className="field-label">Linked Tests</span>
+                <span className="field-label">Linked tests</span>
                 <div className="max-h-64 space-y-1.5 overflow-y-auto">
                   {(detailRequest?.tests || []).map(t => (
                     <div key={t.id} className="rounded-lg border border-line p-2.5">

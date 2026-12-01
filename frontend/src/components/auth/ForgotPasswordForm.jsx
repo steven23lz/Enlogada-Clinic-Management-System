@@ -189,7 +189,7 @@ const ForgotPasswordForm = ({ onBackToSignIn, notice }) => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3">
             <AuthField
               id="forgot-new-password"
-              label="New Password"
+              label="New password"
               icon={Lock}
               index={3}
               after={<PasswordMeter id="forgot-password-hint" password={password} />}
@@ -208,7 +208,7 @@ const ForgotPasswordForm = ({ onBackToSignIn, notice }) => {
             </AuthField>
             <AuthField
               id="forgot-confirm-password"
-              label="Confirm Password"
+              label="Confirm password"
               icon={Lock}
               index={3}
               after={
@@ -283,7 +283,7 @@ const ForgotPasswordForm = ({ onBackToSignIn, notice }) => {
       <form onSubmit={requestCode} className="mt-6 space-y-4">
         {errorAlert}
 
-        <AuthField id="forgot-email" label="Email Address" icon={Mail} index={2}>
+        <AuthField id="forgot-email" label="Email address" icon={Mail} index={2}>
           <Input
             id="forgot-email"
             type="email"

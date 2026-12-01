@@ -30,7 +30,7 @@ export default function HmoProviderFormDialog({ hmoAdmin }) {
               </div>
             )}
             <div className="space-y-1.5">
-              <label htmlFor="servicescatalog-provider-name" className="text-xs font-semibold text-gray-700">Provider Name</label>
+              <label htmlFor="servicescatalog-provider-name" className="text-xs font-semibold text-gray-700">Provider name</label>
               <Input id="servicescatalog-provider-name"
                 type="text"
                 placeholder="e.g. Maxicare"

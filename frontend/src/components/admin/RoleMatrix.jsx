@@ -42,12 +42,10 @@ export default function RoleMatrix({ access, grid, mode }) {
         className="flex items-start gap-2 rounded-lg bg-brand-50 p-3 text-fine leading-relaxed text-brand-800 ring-1 ring-inset ring-brand-200"
       >
         <ShieldCheck className="mt-px h-4 w-4 flex-shrink-0 text-brand-600" />
+        {/* [round 2, C5] One line: the rest was read once and then scrolled past on every visit. */}
         <span>
-          <strong className="font-bold">Live — these permissions are enforced.</strong> A change
-          reaches the person&apos;s API access immediately and their sidebar within a minute, with
-          no need for them to sign out. The one thing not governed here is the staff/patient
-          boundary: no switch can put a patient on a worklist. <strong>SuperAdmin</strong> bypasses
-          every check, so a grid switched into locking everyone out can always be put right.
+          <strong className="font-bold">Live:</strong> a change applies at once, and reaches the person&apos;s
+          sidebar within a minute. A patient can never be put on a worklist; Super Admin can always undo a change.
         </span>
       </div>
 

@@ -30,7 +30,7 @@ export default function ClinicToday({ queue, paid, yesterday, online, ops, analy
   const figures = (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
       <MetricCard
-        label="Revenue today"
+        label="Collected today"
         value={figureValue(paid, s && formatCurrency(s.collected))}
         icon={Banknote}
         tone="emerald"

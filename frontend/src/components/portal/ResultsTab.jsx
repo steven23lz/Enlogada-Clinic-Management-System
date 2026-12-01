@@ -217,7 +217,7 @@ export default function ResultsTab({ profiles, results, onPreviewDocument }) {
                                     })}
                                   >
                                     <Eye className="h-3 w-3" />
-                                    View Report
+                                    View report
                                   </Button>
                                 </div>
                               )}

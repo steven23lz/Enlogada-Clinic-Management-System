@@ -17,7 +17,9 @@ import React from 'react';
  *
  * "—" when the queue could not load, never the 0 the counters start at. [1.74.0]
  */
-export default function DeskCounts({ queue }) {
+// [round 2, C5] `inline`: inside the queue's toolbar, beside "Today's queue", rather than a box of its own
+// above it: the Desk had four blocks before its first queue row.
+export default function DeskCounts({ queue, inline = false }) {
   if (queue.search || queue.status !== 'All') return null;
 
   const firstLoad = queue.loading && queue.total === 0 && !queue.error;
@@ -34,11 +36,13 @@ export default function DeskCounts({ queue }) {
   return (
     <div
       aria-label="Today at the desk"
-      className="flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-xl border border-line bg-surface px-4 py-2.5 text-note text-slate-500"
+      className={inline
+        ? 'flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-fine text-slate-500'
+        : 'flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-xl border border-line bg-surface px-4 py-2.5 text-note text-slate-500'}
     >
       {items.map(([value, label]) => (
         <span key={label} className="whitespace-nowrap">
-          <b className="text-lead font-extrabold tabular-nums text-slate-900">{value}</b>{' '}{label}
+          <b className={`${inline ? 'text-note' : 'text-lead'} font-extrabold tabular-nums text-slate-900`}>{value}</b>{' '}{label}
         </span>
       ))}
     </div>

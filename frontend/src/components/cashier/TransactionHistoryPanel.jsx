@@ -88,14 +88,14 @@ export default function TransactionHistoryPanel({ history, receipt, operations }
               <TableHeader sticky>
                 <TableRow>
                   <TableHead>Receipt #</TableHead>
-                  <TableHead>Patient Name</TableHead>
+                  <TableHead>Patient name</TableHead>
                   {/* The reference number moved under the payment method it belongs to. As its
                       own column it was empty on every cash row — which is most of them — so a
                       whole column of dashes was taking the width that made the receipt number
                       and the timestamp each wrap onto two lines. A GCash reference is a
                       property of the GCash payment, not a separate fact about the receipt. */}
-                  <TableHead>Payment Method</TableHead>
-                  <TableHead className="text-right">Amount Paid</TableHead>
+                  <TableHead>Payment method</TableHead>
+                  <TableHead className="text-right">Amount paid</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Date & Time</TableHead>
                   <TableHead className="text-right">Actions</TableHead>

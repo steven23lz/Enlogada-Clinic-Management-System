@@ -223,7 +223,7 @@ const CashierMonitoring = () => {
                   <TableHead>Patient</TableHead>
                   <TableHead>Method</TableHead>
                   <TableHead className="text-right">Amount</TableHead>
-                  <TableHead className="text-right">Paid At</TableHead>
+                  <TableHead className="text-right">Paid at</TableHead>
                   <TableHead className="text-right">Receipt</TableHead>
                 </TableRow>
               </TableHeader>

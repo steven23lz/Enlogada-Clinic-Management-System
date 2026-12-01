@@ -191,11 +191,11 @@ const PatientEditDialog = ({ open, onOpenChange, patient, patientTypes = [], onS
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="patienteditdialog-first-name" className="field-label">First Name <span className="text-rose-600">*</span></label>
+              <label htmlFor="patienteditdialog-first-name" className="field-label">First name <span className="text-rose-600">*</span></label>
               <Input id="patienteditdialog-first-name" value={form.firstName} disabled={saving} onChange={(e) => set('firstName')(e.target.value)} required />
             </div>
             <div className="space-y-1">
-              <label htmlFor="patienteditdialog-last-name" className="field-label">Last Name <span className="text-rose-600">*</span></label>
+              <label htmlFor="patienteditdialog-last-name" className="field-label">Last name <span className="text-rose-600">*</span></label>
               <Input id="patienteditdialog-last-name" value={form.lastName} disabled={saving} onChange={(e) => set('lastName')(e.target.value)} required />
             </div>
           </div>
@@ -213,7 +213,7 @@ const PatientEditDialog = ({ open, onOpenChange, patient, patientTypes = [], onS
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="patienteditdialog-contact-number" className="field-label">Contact Number</label>
+            <label htmlFor="patienteditdialog-contact-number" className="field-label">Contact number</label>
             <Input id="patienteditdialog-contact-number" type="tel" inputMode="tel" value={form.contactNumber} disabled={saving} onChange={(e) => set('contactNumber')(e.target.value)} placeholder="09171234567" />
           </div>
 

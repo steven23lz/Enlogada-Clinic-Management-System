@@ -18,7 +18,6 @@ import ActiveQueuePanel from '../../components/reception/ActiveQueuePanel';
 import VisitHistoryPanel from '../../components/reception/VisitHistoryPanel';
 import WalkInRegistration from '../../components/reception/WalkInRegistration';
 import WhoIsHereBox from '../../components/reception/WhoIsHereBox';
-import DeskCounts from '../../components/reception/DeskCounts';
 import { useVisitHistory } from '../../hooks/useVisitHistory';
 import { usePatientLookup } from '../../hooks/usePatientLookup';
 import { useReceptionQueue } from '../../hooks/useReceptionQueue';
@@ -226,7 +225,7 @@ const ReceptionistDashboard = ({ activeNav = 'reception-queue', onSelectNav, int
                 can={can}
               />
             )}
-            <DeskCounts queue={queue} />
+            {/* [round 2, C5] The day's counts are in the queue's own toolbar now (ActiveQueuePanel). */}
             <ActiveQueuePanel
               queue={queue}
               hmo={hmo}

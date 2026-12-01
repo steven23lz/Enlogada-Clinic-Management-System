@@ -147,7 +147,8 @@ test.describe('Today', () => {
     for (const name of ['Laboratory', 'Ultrasound', 'X-Ray']) {
       await expect(departments).toContainText(name, { timeout: 20000 });
     }
-    await expect(page.getByText('Revenue today', { exact: true })).toBeVisible();
+    // [round 2, C4] One name for the day's money: "Collected today", as the till and the reports say it.
+    await expect(page.getByText('Collected today', { exact: true })).toBeVisible();
     await expect(page.getByText('In the queue', { exact: true })).toBeVisible();
     // Not a till: an Admin reads the takings, and does not take them.
     await expect(page.getByTestId('today-takings')).toHaveCount(0);

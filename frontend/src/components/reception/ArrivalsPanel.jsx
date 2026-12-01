@@ -42,9 +42,9 @@ export default function ArrivalsPanel({ arrivals, canCheckIn, onCheckIn, canResc
             <TableHeader sticky>
               <TableRow>
                 <TableHead>Time</TableHead>
-                <TableHead>Patient Name</TableHead>
-                <TableHead>Patient Category</TableHead>
-                <TableHead>Booked Tests</TableHead>
+                <TableHead>Patient name</TableHead>
+                <TableHead>Patient category</TableHead>
+                <TableHead>Booked tests</TableHead>
                 <TableHead>Payment</TableHead>
                 {hasActions && <TableHead className="text-right">Actions</TableHead>}
               </TableRow>
@@ -83,7 +83,7 @@ export default function ArrivalsPanel({ arrivals, canCheckIn, onCheckIn, canResc
                     <TableCell label="Time" className="whitespace-nowrap font-semibold text-slate-900">
                       {bookingWindowLabel(b)}
                     </TableCell>
-                    <TableCell label="Patient Name" className="font-semibold text-slate-900">
+                    <TableCell label="Patient name" className="font-semibold text-slate-900">
                       {name}
                       <span className="block font-mono text-meta font-normal text-slate-400">{b.appointment_reference}</span>
                       {/* Moved, and why. [1.105.0] Shown here too, so the desk sees it before the patient says so. */}
@@ -94,10 +94,10 @@ export default function ArrivalsPanel({ arrivals, canCheckIn, onCheckIn, canResc
                         </span>
                       )}
                     </TableCell>
-                    <TableCell label="Patient Category" className="text-slate-500">
+                    <TableCell label="Patient category" className="text-slate-500">
                       {b.patient_type_name || '—'}
                     </TableCell>
-                    <TableCell label="Booked Tests" className="text-fine text-slate-600">
+                    <TableCell label="Booked tests" className="text-fine text-slate-600">
                       {(b.booked_test_names || []).length ? b.booked_test_names.join(', ') : '—'}
                     </TableCell>
                     <TableCell label="Payment">

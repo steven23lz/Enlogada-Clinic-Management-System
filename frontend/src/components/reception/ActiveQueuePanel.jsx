@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import PriorityBadge from '../ui/priority-badge';
 import MarkPregnant from './MarkPregnant';
+import DeskCounts from './DeskCounts';
 import MarkAsap from './MarkAsap';
 
 /**
@@ -62,49 +63,12 @@ export default function ActiveQueuePanel({ queue, hmo, testAssignment, showSearc
         <>
           {/* The day's counts are one line above this panel now (DeskCounts), not four cards. [1.75.0] */}
 
-          {/* UI/UX Modernization Phase 10: read-only visibility into pending HMO requests —
-              approving one still happens from wherever it already does, this card only
-              surfaces that they exist. */}
-          {!hmo.pendingLoading && hmo.pending.length > 0 && (
-            <Panel tone="notice" className="px-4 py-3">
-              <div className="flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 flex-shrink-0 text-amber-700" />
-                {/* A count in an alert banner is not a section heading — it was an <h3>, which
-                    put a heading between the page title and the queue's own and broke the
-                    outline for anyone navigating by heading. */}
-                <p className="m-0 text-fine font-semibold text-amber-900">
-                  {hmo.pending.length} pending HMO request{hmo.pending.length === 1 ? '' : 's'} awaiting Admin approval
-                </p>
-              </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {/* The patient, then the provider. These chips read "1CoopHealth • 1/2
-                    approved" — five of them, identical, on a queue of five different people.
-                    A receptionist standing in front of a patient asking "has mine come back
-                    yet?" could not answer from this, which is the only question it is here
-                    to answer. */}
-                {hmo.pending.slice(0, 6).map(r => (
-                  <span
-                    key={r.id}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-surface px-2 py-0.5 text-fine font-medium leading-5 text-amber-900 ring-1 ring-inset ring-amber-200"
-                  >
-                    <span className="font-semibold">
-                      {r.patient_first_name ? `${r.patient_first_name} ${r.patient_last_name}` : r.provider_name}
-                    </span>
-                    <span className="text-amber-500">&bull;</span>
-                    <span className="tabular-nums">{r.approved_test_count}/{r.test_count} approved</span>
-                  </span>
-                ))}
-                {hmo.pending.length > 6 && (
-                  <span className="self-center text-fine font-semibold text-amber-700">+{hmo.pending.length - 6} more</span>
-                )}
-              </div>
-            </Panel>
-          )}
-
           <div>
             {/* Search + Status Filter Toolbar */}
             <Toolbar attached>
               <h2 className="m-0 text-note font-semibold text-slate-900">Today's queue</h2>
+              {/* [round 2, C5] The day's counts, here rather than in a box above the panel. */}
+              <DeskCounts queue={queue} inline />
               {showSearch && (
                 <SearchInput
                   placeholder="Search patient name or Queue #..."
@@ -140,17 +104,29 @@ export default function ActiveQueuePanel({ queue, hmo, testAssignment, showSearc
             <PanelBody flush>
               {/* [1.194.0] The ticket number is arrival; the order is the queue's (priority first). */}
               <p data-testid="queue-order-note" className="m-0 border-b border-line px-4 py-2 text-fine text-slate-500">
-                Ticket numbers follow arrival. Senior citizens, PWDs, pregnant patients and ASAP requests (marked Priority) are seen first, so the list is in the order patients are seen.
+                In the order patients are seen: Priority first (senior, PWD, pregnant, ASAP), then by arrival. Ticket numbers follow arrival.
               </p>
+              {/* [round 2, C5] Pending HMO decisions, one line inside the queue instead of a block above it. */}
+              {!hmo.pendingLoading && hmo.pending.length > 0 && (
+                <p data-testid="queue-hmo-pending" className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-amber-200 bg-amber-50 px-4 py-2 text-fine text-amber-900">
+                  <ShieldAlert className="h-3.5 w-3.5 flex-shrink-0 text-amber-700" aria-hidden="true" />
+                  <span className="font-semibold">
+                    {hmo.pending.length} pending HMO request{hmo.pending.length === 1 ? '' : 's'} awaiting Admin approval:
+                  </span>
+                  <span>
+                    {hmo.pending.slice(0, 6).map((r) => `${r.patient_first_name ? `${r.patient_first_name} ${r.patient_last_name}` : r.provider_name} (${r.approved_test_count}/${r.test_count} approved)`).join(', ')}
+                    {hmo.pending.length > 6 ? `, and ${hmo.pending.length - 6} more` : ''}
+                  </span>
+                </p>
+              )}
               <Table stack>
                 <TableHeader sticky>
                   <TableRow>
-                    <TableHead>Queue Ticket</TableHead>
-                    <TableHead>Patient Name</TableHead>
-                    <TableHead>Visit Type</TableHead>
-                    {/* Two lines: on one it was wider than anything under it, and took the room Actions needs at 1280. */}
-                    <TableHead className="whitespace-normal">Patient Category</TableHead>
-                    <TableHead>Assigned Tests</TableHead>
+                    {/* [round 2, C5] Sentence case, and visit type and patient category in one "Visit" column. */}
+                    <TableHead>Queue ticket</TableHead>
+                    <TableHead>Patient</TableHead>
+                    <TableHead>Visit</TableHead>
+                    <TableHead>Tests</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
@@ -158,7 +134,7 @@ export default function ActiveQueuePanel({ queue, hmo, testAssignment, showSearc
                 <TableBody>
                   {queue.error ? (
                     <TableRow className="hover:bg-transparent">
-                      <TableCell colSpan={7} className="p-0">
+                      <TableCell colSpan={6} className="p-0">
                         <EmptyState
                           tone="error"
                           icon={AlertCircle}
@@ -181,7 +157,7 @@ export default function ActiveQueuePanel({ queue, hmo, testAssignment, showSearc
                   ) : queue.visits.length > 0 ? (
                     queue.visits.map(visit => (
                       <TableRow key={visit.id}>
-                        <TableCell label="Queue Ticket">
+                        <TableCell label="Queue ticket">
                           <div className="flex items-center gap-1">
                             {/* The ticket number is the thing a receptionist calls out and a
                                 patient reads back, so it is set larger than the row around it
@@ -225,24 +201,21 @@ export default function ActiveQueuePanel({ queue, hmo, testAssignment, showSearc
                           </span>
                         </TableCell>
 
-                        <TableCell label="Patient Name" className="font-semibold text-slate-900">
+                        <TableCell label="Patient" className="font-semibold text-slate-900">
                           {visit.first_name} {visit.last_name}
                           <DataBadge variant="patient" label="Patient record" className="block">PT-{visit.patient_id}</DataBadge>
                         </TableCell>
 
-                        <TableCell label="Visit Type">
-                          <Badge variant="outline" className="text-slate-600">
-                            {visit.visit_type}
-                          </Badge>
-                        </TableCell>
-
-                        <TableCell label="Patient Category" className="text-slate-500">
-                          {visit.patient_type_name}
+                        {/* [round 2, C5] How they came and who pays, in one cell: two narrow columns had
+                            "Walk in" wrapping onto two lines at 1280 px. */}
+                        <TableCell label="Visit">
+                          <span className="whitespace-nowrap font-medium text-slate-700">{visit.visit_type === 'Walk in' ? 'Walk-in' : visit.visit_type}</span>
+                          <span className="block whitespace-nowrap text-fine text-slate-500">{visit.patient_type_name}</span>
                         </TableCell>
 
                         {/* `wide`: under its label on a phone's card. Beside it, the tests had
                             what the label left, and a test name wrapped over four lines. [1.174.0] */}
-                        <TableCell label="Assigned Tests" wide>
+                        <TableCell label="Tests" wide>
                           {visit.tests && visit.tests.length > 0 ? (
                             <div className="flex flex-wrap gap-1">
                               {visit.tests.map(t => (
@@ -320,7 +293,7 @@ export default function ActiveQueuePanel({ queue, hmo, testAssignment, showSearc
                     ))
                   ) : (
                     <TableRow className="hover:bg-transparent">
-                      <TableCell colSpan={7} className="p-0">
+                      <TableCell colSpan={6} className="p-0">
                         <EmptyState
                           icon={UserCheck}
                           title={queue.search || queue.status !== 'All' ? 'No visits match this filter' : 'Nobody is waiting'}

@@ -165,11 +165,11 @@ const BookingConfirmation = ({
 
         <div className="grid grid-cols-2 gap-3 border-t border-line pt-3 max-sm:grid-cols-1">
           <div className="space-y-0.5">
-            <span className="field-label">Reference Code</span>
+            <span className="field-label">Reference code</span>
             <DataBadge variant="reference" label="Reference code" copyable>{referenceCode}</DataBadge>
           </div>
           <div className="space-y-0.5">
-            <span className="field-label">Queue Ticket</span>
+            <span className="field-label">Queue ticket</span>
             {/* A booking gets its ticket when the patient checks in at the desk. [1.92.0] */}
             {queueNumber ? (
               <span className="text-lg font-extrabold text-brand-600">{queueNumber}</span>
@@ -182,7 +182,7 @@ const BookingConfirmation = ({
         {awaitingPayment && (
           <div className="grid grid-cols-2 gap-3 border-t border-line pt-3">
             <div className="space-y-0.5">
-              <span className="field-label">Amount Due</span>
+              <span className="field-label">Amount due</span>
               <span className="text-lg font-extrabold tabular-nums text-slate-900">
                 {formatCurrency(owed)}
               </span>

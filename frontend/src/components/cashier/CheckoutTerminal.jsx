@@ -87,7 +87,7 @@ export default function CheckoutTerminal({ checkout, queue }) {
                     <Table stack>
                       <TableHeader sticky>
                         <TableRow>
-                          <TableHead className="text-meta font-bold uppercase py-2">Test Name</TableHead>
+                          <TableHead className="text-meta font-bold uppercase py-2">Test name</TableHead>
                           <TableHead className="text-meta font-bold uppercase py-2">Category</TableHead>
                           <TableHead className="text-meta font-bold uppercase py-2 text-right">Price</TableHead>
                         </TableRow>
@@ -356,7 +356,7 @@ export default function CheckoutTerminal({ checkout, queue }) {
                           />
                         </div>
                         <div className="space-y-1 bg-gray-50 p-2 rounded-lg border border-line">
-                          <span className="field-label">Change Due</span>
+                          <span className="field-label">Change due</span>
                           <span className="text-base font-extrabold text-emerald-600">{formatCurrency(checkout.changeDue())}</span>
                         </div>
                       </div>

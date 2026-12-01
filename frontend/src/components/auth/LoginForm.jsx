@@ -140,7 +140,7 @@ const LoginForm = ({ onForgotPassword, onCreateAccount, initialEmail = '' }) => 
           </div>
         )}
 
-        <AuthField id="login-email" label="Email Address" icon={Mail} index={2}>
+        <AuthField id="login-email" label="Email address" icon={Mail} index={2}>
           <Input
             id="login-email"
             name="email"

@@ -49,24 +49,24 @@ export default function CarriedOverPanel({ carried, canReschedule = false, onRes
             <Table stack>
               <TableHeader sticky>
                 <TableRow>
-                  <TableHead>Booked For</TableHead>
-                  <TableHead>Patient Name</TableHead>
-                  <TableHead>Booked Tests</TableHead>
+                  <TableHead>Booked for</TableHead>
+                  <TableHead>Patient name</TableHead>
+                  <TableHead>Booked tests</TableHead>
                   {canReschedule && <TableHead className="text-right">Actions</TableHead>}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {missed.map((b) => (
                   <TableRow key={b.id} data-testid="missed-booking-row">
-                    <TableCell label="Booked For" className="whitespace-nowrap font-semibold text-slate-900">
+                    <TableCell label="Booked for" className="whitespace-nowrap font-semibold text-slate-900">
                       {formatDate(b.scheduled_date)}
                       <span className="block font-normal text-fine text-slate-500">{formatTime12(b.scheduled_time)}</span>
                     </TableCell>
-                    <TableCell label="Patient Name" className="font-semibold text-slate-900">
+                    <TableCell label="Patient name" className="font-semibold text-slate-900">
                       {b.first_name} {b.last_name}
                       <span className="block font-mono text-meta font-normal text-slate-400">{b.appointment_reference}</span>
                     </TableCell>
-                    <TableCell label="Booked Tests" className="text-fine text-slate-600">
+                    <TableCell label="Booked tests" className="text-fine text-slate-600">
                       {(b.booked_test_names || []).join(', ') || '—'}
                     </TableCell>
                     {canReschedule && (
@@ -95,8 +95,8 @@ export default function CarriedOverPanel({ carried, canReschedule = false, onRes
             <TableHeader sticky>
               <TableRow>
                 <TableHead>Visit</TableHead>
-                <TableHead>Patient Name</TableHead>
-                <TableHead>Patient Category</TableHead>
+                <TableHead>Patient name</TableHead>
+                <TableHead>Patient category</TableHead>
                 <TableHead>Tests</TableHead>
               </TableRow>
             </TableHeader>
@@ -123,11 +123,11 @@ export default function CarriedOverPanel({ carried, canReschedule = false, onRes
                     </span>
                     <span className="mt-1 block"><WaitBadge since={v.created_at} /></span>
                   </TableCell>
-                  <TableCell label="Patient Name" className="font-semibold text-slate-900">
+                  <TableCell label="Patient name" className="font-semibold text-slate-900">
                     {v.first_name} {v.last_name}
                     <DataBadge variant="patient" label="Patient record" className="block">PT-{v.patient_id}</DataBadge>
                   </TableCell>
-                  <TableCell label="Patient Category" className="text-slate-500">{v.patient_type_name || '—'}</TableCell>
+                  <TableCell label="Patient category" className="text-slate-500">{v.patient_type_name || '—'}</TableCell>
                   <TableCell label="Tests">
                     <ul className="m-0 list-none space-y-0.5 p-0">
                       {v.tests.map((t) => {

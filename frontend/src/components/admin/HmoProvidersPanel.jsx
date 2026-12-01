@@ -53,7 +53,7 @@ export default function HmoProvidersPanel({ hmoAdmin }) {
             <Table stack>
               <TableHeader className="bg-slate-50/70">
                 <TableRow>
-                  <TableHead className="text-xs font-bold uppercase">Provider Name</TableHead>
+                  <TableHead className="text-xs font-bold uppercase">Provider name</TableHead>
                   <TableHead className="text-xs font-bold uppercase">Status</TableHead>
                   <TableHead className="text-xs font-bold uppercase text-right">Actions</TableHead>
                 </TableRow>

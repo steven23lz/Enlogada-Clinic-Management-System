@@ -294,11 +294,11 @@ const StaffAccounts = () => {
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label htmlFor="staffaccounts-first-name" className="field-label">First Name</label>
+                  <label htmlFor="staffaccounts-first-name" className="field-label">First name</label>
                   <Input id="staffaccounts-first-name" value={formData.firstName} onChange={e => setFormData({ ...formData, firstName: e.target.value })} disabled={submitting} required />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="staffaccounts-last-name" className="field-label">Last Name</label>
+                  <label htmlFor="staffaccounts-last-name" className="field-label">Last name</label>
                   <Input id="staffaccounts-last-name" value={formData.lastName} onChange={e => setFormData({ ...formData, lastName: e.target.value })} disabled={submitting} required />
                 </div>
               </div>
@@ -307,7 +307,7 @@ const StaffAccounts = () => {
                 <Input id="staffaccounts-email" type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} disabled={submitting} required />
               </div>
               <div className="space-y-1">
-                <label htmlFor="staffaccounts-contact-number" className="field-label">Contact Number</label>
+                <label htmlFor="staffaccounts-contact-number" className="field-label">Contact number</label>
                 <Input id="staffaccounts-contact-number" value={formData.contactNumber} onChange={e => setFormData({ ...formData, contactNumber: e.target.value })} disabled={submitting} />
               </div>
               <div className="space-y-1">
@@ -526,11 +526,11 @@ const StaffAccounts = () => {
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label htmlFor="staffaccounts-first-name" className="field-label">First Name</label>
+                <label htmlFor="staffaccounts-first-name" className="field-label">First name</label>
                 <Input id="staffaccounts-first-name" value={editData.firstName} onChange={e => setEditData({ ...editData, firstName: e.target.value })} disabled={savingEdit} required />
               </div>
               <div className="space-y-1">
-                <label htmlFor="staffaccounts-last-name" className="field-label">Last Name</label>
+                <label htmlFor="staffaccounts-last-name" className="field-label">Last name</label>
                 <Input id="staffaccounts-last-name" value={editData.lastName} onChange={e => setEditData({ ...editData, lastName: e.target.value })} disabled={savingEdit} required />
               </div>
             </div>
@@ -539,7 +539,7 @@ const StaffAccounts = () => {
               <Input id="staffaccounts-email" type="email" value={editData.email} onChange={e => setEditData({ ...editData, email: e.target.value })} disabled={savingEdit} required />
             </div>
             <div className="space-y-1">
-              <label htmlFor="staffaccounts-contact-number" className="field-label">Contact Number</label>
+              <label htmlFor="staffaccounts-contact-number" className="field-label">Contact number</label>
               <Input id="staffaccounts-contact-number" value={editData.contactNumber} onChange={e => setEditData({ ...editData, contactNumber: e.target.value })} disabled={savingEdit} />
             </div>
             <DialogFooter>

@@ -69,7 +69,7 @@ export default function ServiceFormDialog({ catalogue }) {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="servicescatalog-service-name" className="text-xs font-semibold text-gray-700">Service Name</label>
+              <label htmlFor="servicescatalog-service-name" className="text-xs font-semibold text-gray-700">Service name</label>
               <Input id="servicescatalog-service-name"
                 type="text"
                 placeholder="e.g. Abdominal Ultrasound"

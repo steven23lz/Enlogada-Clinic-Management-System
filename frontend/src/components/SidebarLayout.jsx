@@ -802,8 +802,8 @@ const StaffShell = ({ title = 'Today', activeNav = 'today', onSelectNav, railAct
               variant="ghost"
               size="icon"
               onClick={logout}
-              aria-label="Log out"
-              title="Log out"
+              aria-label="Sign out"
+              title="Sign out"
               className="text-slate-500 hover:bg-rose-50 hover:text-rose-600"
             >
               <LogOut className="h-4 w-4" />

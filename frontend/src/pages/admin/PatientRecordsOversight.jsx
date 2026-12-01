@@ -431,7 +431,7 @@ const PatientRecordsOversight = ({ onSelectNav, intent = null }) => {
                               <span className="font-semibold tabular-nums text-slate-700">
                                 {released + done > 0
                                   ? [released > 0 && `${released} released`, done > 0 && `${done} X-ray${done === 1 ? '' : 's'} done`].filter(Boolean).join(' · ')
-                                  : 'Nothing final yet'}
+                                  : 'No released report yet'}
                               </span>
                               {lastFinal && (
                                 <span className="block text-meta text-gray-400">Last {formatDate(lastFinal)}</span>
@@ -440,7 +440,8 @@ const PatientRecordsOversight = ({ onSelectNav, intent = null }) => {
                           )}
 
                           <TableCell className="py-3.5 text-right">
-                            <div className="flex flex-wrap items-center justify-end gap-2">
+                            {/* [round 2, C5] One row of actions where it fits: they stacked two high and doubled every row. */}
+                            <div className="flex flex-wrap items-center justify-end gap-1.5 xl:flex-nowrap">
                               {/* Only for accounts holding patients:update; the API enforces the same. */}
                               {canEditPatients && (
                                 <Button type="button" variant="outline" size="xs" onClick={() => setEditingPatient(patient)}>
@@ -631,7 +632,7 @@ function PatientResults({ id, entry, scoped, onRetry, onView, onPrint }) {
         <EmptyState
           compact
           icon={FileX2}
-          title="Nothing final yet"
+          title="No released report yet"
           description={scoped
             ? 'Nothing from your department is finished for this patient yet.'
             : 'A test appears here once it is finished and its report released.'}

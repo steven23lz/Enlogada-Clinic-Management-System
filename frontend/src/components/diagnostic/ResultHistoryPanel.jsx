@@ -84,9 +84,9 @@ export default function ResultHistoryPanel({ worklist, entry, operations, onView
           <Table stack>
             <TableHeader sticky>
               <TableRow>
-                <TableHead>Queue Ticket</TableHead>
-                <TableHead>Patient Name</TableHead>
-                <TableHead>Diagnostic Examination</TableHead>
+                <TableHead>Queue ticket</TableHead>
+                <TableHead>Patient name</TableHead>
+                <TableHead>Diagnostic examination</TableHead>
                 <TableHead>{reportsHere ? 'Released' : 'Done'}</TableHead>
                 {/* Whether the patient was actually TOLD. Released and delivered are two different
                     facts and the screen only ever showed the first, so "has she been sent her
@@ -114,7 +114,7 @@ export default function ResultHistoryPanel({ worklist, entry, operations, onView
               ) : paged.length > 0 ? (
                 paged.map(test => (
                   <TableRow key={test.visit_test_id} className="hover:bg-slate-50/70 transition-colors">
-                    <TableCell label="Queue Ticket" className="py-3.5">
+                    <TableCell label="Queue ticket" className="py-3.5">
                       <DataBadge variant="queue" label="Queue ticket">{test.queue_number || `VT-${test.visit_test_id}`}</DataBadge>
                     </TableCell>
 
@@ -218,7 +218,7 @@ export default function ResultHistoryPanel({ worklist, entry, operations, onView
                         {test.result_id && !test.purged_at && (
                           <Button onClick={() => onViewResult(test)} variant="outline" size="xs">
                             <Eye className="h-3 w-3" />
-                            <span>View Report</span>
+                            <span>View report</span>
                           </Button>
                         )}
                         {canSend && reportsHere && test.result_id && !test.purged_at && !test.release_in_person_only && (

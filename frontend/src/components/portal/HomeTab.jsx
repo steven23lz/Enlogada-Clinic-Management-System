@@ -10,7 +10,7 @@ import { greeting } from '../../lib/today';
 import { todayStr, formatAppointmentDate } from '../../lib/date';
 import { nextVisit, latestResults, isNewResult, attentionItems, figure } from '../../lib/portalSummary';
 import { cn } from '../../lib/utils';
-import { bookingWindowLabel } from '../../lib/arrivalWindows';
+import { bookingWindowLabel, beThereByLabel } from '../../lib/arrivalWindows';
 
 // A wallet for money, a list for what to do before a visit. Both are amber — each asks something
 // of the patient — but the shape says which, so the tone is never the only difference.
@@ -94,7 +94,10 @@ export default function HomeTab({
               { failed: Boolean(bookings.error), loading: bookings.loading },
               next ? formatAppointmentDate(next.scheduled_date) : 'None booked'
             )}
-            caption={!bookings.error && !bookings.loading && next ? bookingWindowLabel(next) : null}
+            // [round 2, C5] When to be there leads: a booking holds no place in line ([1.202.0]).
+            caption={!bookings.error && !bookings.loading && next
+              ? (beThereByLabel(next) ? `Be there by ${beThereByLabel(next)} · ${bookingWindowLabel(next)}` : bookingWindowLabel(next))
+              : null}
             onClick={() => onOpenTab('appointments')}
           />
           <SummaryTile

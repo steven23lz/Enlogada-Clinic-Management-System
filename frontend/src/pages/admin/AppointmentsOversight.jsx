@@ -104,7 +104,7 @@ const AppointmentsOversight = () => {
                 <TableHead>Reference</TableHead>
                 <TableHead>Patient</TableHead>
                 <TableHead>Scheduled</TableHead>
-                <TableHead>Visit Type</TableHead>
+                <TableHead>Visit type</TableHead>
                 <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>

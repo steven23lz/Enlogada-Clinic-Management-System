@@ -32,11 +32,11 @@ const SuperAdminManagement = ({ intent = null }) => {
 
   return (
     <div className="space-y-5">
+      {/* [round 2, C5] No eyebrow repeating the heading, and one sentence: the tabs name the rest. */}
       <PageHeader
-        eyebrow="SuperAdmin only"
         icon={ShieldCheck}
         title="Super Admin"
-        description="Who sees what, elevated accounts, the clinic's own payment accounts and the regulatory reports — the capabilities an Admin account deliberately does not have."
+        description="What only a Super Admin may change: who sees what, elevated accounts, the clinic's payment accounts, and the regulatory reports."
       />
 
       {/* Today's "Publish an account" arrives on its tab. [1.153.0] */}

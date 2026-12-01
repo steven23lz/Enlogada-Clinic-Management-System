@@ -245,7 +245,7 @@ test.describe('An Admin reads the diagnostic screens without being offered what 
 
     // And the worklist, where recording happens, is not on offer in the first place.
     await expect(page.getByRole('button', { name: 'Laboratory Worklist', exact: true })).toHaveCount(0);
-    await expect(row.getByRole('button', { name: /View Report/ })).toBeVisible();
+    await expect(row.getByRole('button', { name: /View report/i })).toBeVisible();
     await expect(row.getByRole('button', { name: /^(Email|Send again|Edit)$/ })).toHaveCount(0);
   });
 

@@ -31,6 +31,8 @@ const PAGE_SIZE = 10;
 const pastTarget = (tests) => overTarget(tests, new Date())[0]?.target_minutes ?? null;
 
 const WORKLIST_STATUS_FILTERS = ['All', 'Processing', 'Waiting for Release'];
+// [round 2, C5] The filter says what the cards above it say: one name for each state.
+const FILTER_LABEL = { Processing: 'Awaiting exam', 'Waiting for Release': 'Awaiting release' };
 
 /** PT number, age and sex: the line under a patient's name. */
 function PatientDetails({ test, className }) {
@@ -193,7 +195,7 @@ export default function WorklistPanel({ worklist, entry, examDone }) {
           {reportsHere && (
             <SegmentedFilter
               ariaLabel="Filter worklist by status"
-              options={WORKLIST_STATUS_FILTERS.map(f => ({ value: f, label: f }))}
+              options={WORKLIST_STATUS_FILTERS.map(f => ({ value: f, label: FILTER_LABEL[f] || f }))}
               value={worklist.status}
               onChange={worklist.setStatus}
             />
@@ -213,9 +215,9 @@ export default function WorklistPanel({ worklist, entry, examDone }) {
           <Table stack>
             <TableHeader sticky>
               <TableRow>
-                <TableHead>Queue Ticket</TableHead>
-                <TableHead>Patient Name</TableHead>
-                <TableHead>Diagnostic Examination</TableHead>
+                <TableHead>Queue ticket</TableHead>
+                <TableHead>Patient name</TableHead>
+                <TableHead>Diagnostic examination</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -242,7 +244,7 @@ export default function WorklistPanel({ worklist, entry, examDone }) {
                 paged.map(({ key, first, tests }) => {
                   const name = `${first.first_name} ${first.last_name}`;
                   const ticket = (
-                    <TableCell label="Queue Ticket" className="py-3.5">
+                    <TableCell label="Queue ticket" className="py-3.5">
                       <DataBadge variant="queue" label="Queue ticket">{first.queue_number || `VT-${first.visit_test_id}`}</DataBadge>
                     </TableCell>
                   );

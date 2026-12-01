@@ -236,7 +236,7 @@ test.describe('X-ray: reported here, like every department', () => {
     await expect(historyRow).toBeVisible({ timeout: 20000 });
     await expect(historyRow).toContainText('Marked done');
     await expect(historyRow).toContainText('No report here');
-    await expect(historyRow.getByRole('button', { name: /View Report|Email|Send again|Edit/ })).toHaveCount(0);
+    await expect(historyRow.getByRole('button', { name: /View report|Email|Send again|Edit/i })).toHaveCount(0);
 
     // Patient Records' final record keeps it, as Done.
     await page.context().clearCookies();

@@ -124,7 +124,7 @@ const HmoClaimsReport = () => {
               tone="emerald"
             />
             <MetricCard
-              label="Awaiting Decision"
+              label="Awaiting decision"
               value={formatCurrency(t.pending)}
               caption="Undecided — may become either column"
               captionTone="slate"
@@ -177,7 +177,7 @@ const HmoClaimsReport = () => {
                       <TableHead className="text-right">Approved</TableHead>
                       <TableHead className="text-right">Pending</TableHead>
                       <TableHead className="text-right">Refused</TableHead>
-                      <TableHead className="text-right">At Counter</TableHead>
+                      <TableHead className="text-right">At counter</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -189,7 +189,7 @@ const HmoClaimsReport = () => {
                         <TableCell label="Approved" className="text-right font-semibold tabular-nums text-emerald-700">{formatCurrency(p.approved)}</TableCell>
                         <TableCell label="Pending" className="text-right tabular-nums text-slate-600">{formatCurrency(p.pending)}</TableCell>
                         <TableCell label="Refused" className="text-right tabular-nums text-slate-600">{formatCurrency(p.refused)}</TableCell>
-                        <TableCell label="At Counter" className="text-right tabular-nums text-slate-600">{formatCurrency(p.collected)}</TableCell>
+                        <TableCell label="At counter" className="text-right tabular-nums text-slate-600">{formatCurrency(p.collected)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
