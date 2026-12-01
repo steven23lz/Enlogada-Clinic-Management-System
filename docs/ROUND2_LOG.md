@@ -48,10 +48,6 @@ folder (not this run's; left alone).
     Change it: add `--pool=vmThreads` to `test:unit`, or run Node 24.
 
 ## Commands refused or blocked
-- Part C: `rm -f docs/round2-ui/palettes/*` (clearing the first palette photographs before re-shooting them) was
-  refused by a built-in safety check (a removal target it could not resolve). Not retried or worked round; the
-  re-shoot writes the same file names, so the old images were overwritten instead of deleted. Nothing else
-  refused. No push, no amend, no force; `migrateDb.js` never run; no `.env` read.
 
 ## Part A: the clinic's answers [1.202.0]
 

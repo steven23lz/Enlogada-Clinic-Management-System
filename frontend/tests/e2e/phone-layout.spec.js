@@ -182,7 +182,8 @@ test('the Desk gives a visit\'s tests the card\'s width, and its HMO button a fi
   await page.getByRole('searchbox', { name: "Who's here?" }).fill(walkIn.person.lastName);
   const row = page.locator('tr').filter({ hasText: walkIn.person.fullName }).first();
   await expect(row).toBeVisible({ timeout: 20000 });
-  const cell = row.locator('td[data-label="Assigned Tests"]');
+  // [round 2, C5] The Desk's tests column is "Tests" now (the queue table's heads were renamed).
+  const cell = row.locator('td[data-label="Tests"]');
   const [cellBox, testsBox] = [await cell.boundingBox(), await cell.locator('> div').first().boundingBox()];
   expect(testsBox.width, 'the tests use the card\'s width, not what the label leaves').toBeGreaterThan(cellBox.width * 0.8);
   const shield = row.getByRole('button', { name: /Log HMO pre-authorization/ }).first();
